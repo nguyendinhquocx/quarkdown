@@ -46,7 +46,7 @@ class FunctionCallRefiner(
             call.arguments
                 .asSequence()
                 .map { arg ->
-                    val raw = arg.value.trim()
+                    val raw = arg.value
                     val expression = RawInlineExpression(raw, context)
                     FunctionCallArgument(
                         expression,

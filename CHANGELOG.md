@@ -2,6 +2,35 @@
 
 ## [Unreleased]
 
+### Added
+
+#### [Last separator in `.join`](https://quarkdown.com/wiki/loops#join)
+
+`.join` now accepts an optional `last` parameter, the separator placed before the last element, which is useful for natural-language lists:
+
+```markdown
+.var {letters}
+  - A
+  - B
+  - C
+
+.letters::join last:{" and "}
+```
+
+The output is `A, B and C`. If `last` is not set, `separator` is used.
+
+#### [Preserving whitespace in quoted arguments](https://quarkdown.com/wiki/syntax-of-a-function-call#whitespace-in-arguments)
+
+Leading and trailing whitespace in a function call argument is ignored. You can now keep it by enclosing the argument in double quotes, placed right next to the braces. The quotes are removed from the value:
+
+```markdown
+.letters::join separator:{" | "}
+```
+
+The content is still evaluated as usual, including Markdown and function calls.
+
+This is a breaking change for arguments that start and end with a double quote, whose quotes are now removed. To keep them, escape them: `{\"Hello\"}`.
+
 ### Changed
 
 #### Borderless Mermaid diagrams in `paperwhite`
@@ -11,6 +40,12 @@ The `paperwhite` color theme no longer draws a border around Mermaid diagrams. T
 #### Latin Modern font in `latex`
 
 The `latex` layout theme now uses Latin Modern Roman instead of Computer Modern, matching the font of modern LaTeX documents, also covering a more characters, at a third of the previous size. The change appears imperceptible to readers.
+
+### Removed
+
+#### `.string` (breaking change)
+
+The `.string` function has been removed. To keep leading and trailing whitespace in an argument, [enclose it in double quotes](https://quarkdown.com/wiki/syntax-of-a-function-call#whitespace-in-arguments) instead: `.uppercase {.string {" hello "}}` becomes `.uppercase {" hello "}`.
 
 ### Fixed
 
