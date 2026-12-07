@@ -1,8 +1,10 @@
 package com.quarkdown.core.function.call
 
 import com.quarkdown.core.ast.Node
+import com.quarkdown.core.ast.attributes.error.NodeError
 import com.quarkdown.core.ast.quarkdown.FunctionCallNode
 import com.quarkdown.core.context.MutableContext
+import com.quarkdown.core.context.locationOf
 import com.quarkdown.core.function.value.output.OutputValueVisitorFactory
 import com.quarkdown.core.function.value.output.node.NodeOutputValueVisitorFactory
 import com.quarkdown.core.pipeline.error.PipelineErrorHandler
@@ -44,13 +46,13 @@ class FunctionCallNodeExpander(
             // The result of the function is converted into a node to be appended to the AST.
             // The value-to-node mapper used depends on whether the function call is block or inline.
             val mapper = if (node.isBlock) blockMapper else inlineMapper
-            val outputNode = call.execute().accept(mapper)
+            val outputNode = call.execute { it.accept(mapper) }
             node.children += outputNode
         } catch (e: Exception) {
-            node.error = e.asPipelineException() to errorHandler
+            node.error = NodeError(e.asPipelineException(), errorHandler, context.locationOf(node))
         } catch (e: Throwable) {
             if (!e.isStackOverflow()) throw e
-            node.error = stackOverflowPipelineException to errorHandler
+            node.error = NodeError(stackOverflowPipelineException, errorHandler, context.locationOf(node))
         }
     }
 
