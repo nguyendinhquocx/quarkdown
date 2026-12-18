@@ -1,5 +1,4 @@
 .docname {CLI - Options}
-.include {docs}
 
 This page lists all the options of the [compiler](cli-compiler.qd).
 
@@ -59,7 +58,6 @@ This page lists all the options of the [compiler](cli-compiler.qd).
 ### Libraries
 
 - `-l <dir>` or `--libs <dir>`: sets the directory where external libraries can be loaded from. Defaults to `<install dir>/lib/qd`.
-  Learn more in the [external libraries](importing-external-libraries.qd) page.
 
 ### Other options
 
@@ -80,8 +78,6 @@ This page lists all the options of the [compiler](cli-compiler.qd).
   `0` disables the timeout. Defaults to 30 seconds.
 
 - `--no-media-storage`: turns the [media storage](media-storage.qd) system off.
-
-- `--forbid-function-overwriting`: raises a compilation error when a [function is declared](declaring-functions.qd#overwriting-functions) with a name that is already in use, instead of silently overwriting the previous definition.
 
 - `--subdoc-naming <strategy>`: sets the [subdocument](subdocuments.qd) output naming strategy. Defaults to `file-name`. Accepted values:
   - `file-name`: uses the subdocument's file name (human-readable, but prone to collisions)
