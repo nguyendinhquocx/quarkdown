@@ -63,6 +63,11 @@ interface Context : PermissionHolder {
     val functionScope: FunctionScope
 
     /**
+     * Dynamically scoped key-value bindings explicitly propagated down the call tree via `.provide` / `.context`.
+     */
+    val providedValues: ProvidedValues
+
+    /**
      * Libraries loaded in this context's [functionScope], without those it inherits.
      */
     val libraries: List<Library>
@@ -172,9 +177,13 @@ interface Context : PermissionHolder {
 
     /**
      * @param fileSystem file system to use in the forked scope, defaulting to this context's [fileSystem]
+     * @param functionScope function scope of the forked context
      * @return a new scope context, forked from this context, that shares several base properties
      */
-    fun fork(fileSystem: FileSystem = this.fileSystem): ScopeContext
+    fun fork(
+        fileSystem: FileSystem = this.fileSystem,
+        functionScope: FunctionScope = FunctionScope(this.functionScope),
+    ): ScopeContext
 }
 
 /**

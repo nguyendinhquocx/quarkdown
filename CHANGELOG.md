@@ -4,6 +4,35 @@
 
 ### Added
 
+#### [Context propagation with `.provide` and `.context`](https://quarkdown.com/wiki/context-propagation)
+
+Use `.provide {key} {value}` to share values down the call stack, and `.context {key}` to read them from nested functions down the stack.
+
+In the following example, the `currency` value is provided from the `.pricing` function down to the `.price` function:
+
+```markdown
+.function {plan}
+    name price:
+    .name is **.price .context {currency}**
+
+.function {pricing}
+    currency:
+    .provide {currency} {.currency}
+
+    .column
+        .plan {Starter} {9}
+
+        .plan {Pro} {29}
+
+.pricing {USD}
+```
+
+> Output:
+>
+> Starter is **9 USD**
+> Pro is **29 USD**
+
+
 #### Language server: dynamic analysis
 
 The language server, powering Quarkdown Studio and the VS Code extension, now:
@@ -58,6 +87,22 @@ The new `.document` primitive function backs the document root. Extending it via
 #### [Error positions](https://quarkdown.com/wiki/logging)
 
 Error boxes and stderr now show the stacktrace of the failing function call and their coordinates, as `path:line:column`.
+
+#### [String encoding and decoding with `.encode` and `.decode`](https://quarkdown.com/wiki/encoding)
+
+Added `.encode {string} {format}` and `.decode {string} {format}`, supporting `base64`, `base64url`, `hex`, and `url` formats.
+
+```markdown
+.encode {Hello, world!} format:{base64}
+
+.decode {SGVsbG8sIHdvcmxkIQ==} format:{base64}
+```
+
+> Output:
+>
+> SGVsbG8sIHdvcmxkIQ==
+> 
+> Hello, world!
 
 ### Changed
 
@@ -148,6 +193,10 @@ In a chained function call, the language server now correctly reads the argument
 #### [LSP] Outdated content after fast edits
 
 While typing quickly, completions and hover could briefly act on an older version of the document.
+
+#### [LSP] Function completion snippets above an existing indented body
+
+Autocompleting a function call above an already-indented line now omits the body argument placeholder.
 
 ## [2.8.0] - 2026-11-26
 

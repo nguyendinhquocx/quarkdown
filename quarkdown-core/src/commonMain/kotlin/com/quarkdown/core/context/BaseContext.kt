@@ -44,6 +44,7 @@ open class BaseContext(
     libraries: List<Library> = emptyList(),
     override val subdocument: Subdocument = Subdocument.Root,
     override val functionScope: FunctionScope = FunctionScope(),
+    override val providedValues: ProvidedValues = ProvidedValues(),
 ) : Context {
     init {
         libraries.forEach(functionScope::add)
@@ -117,5 +118,8 @@ open class BaseContext(
             ?: throw LocalizationKeyNotFoundException(tableName, locale, key)
     }
 
-    override fun fork(fileSystem: FileSystem): ScopeContext = throw UnsupportedOperationException("Forking is not supported in BaseContext")
+    override fun fork(
+        fileSystem: FileSystem,
+        functionScope: FunctionScope,
+    ): ScopeContext = throw UnsupportedOperationException("Forking is not supported in BaseContext")
 }
