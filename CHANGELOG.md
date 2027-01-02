@@ -104,11 +104,21 @@ Added `.encode {string} {format}` and `.decode {string} {format}`, supporting `b
 > 
 > Hello, world!
 
+#### ARM64 Docker image
+
+The Docker image is now published for `linux/arm64` alongside `linux/amd64`.
+
+Thanks @dddanielliu!
+
 ### Changed
 
 #### Revamped `docs` layout
 
 Revamped the `.doctype {docs}` layout, styling, and navigation interactions for a modern documentation experience across desktop, tablet, and mobile viewports. Check it out on [quarkdown.com/wiki](https://quarkdown.com/wiki).
+
+#### Faster `paged` pagination and rendering
+
+Improved runtime performance for `paged` documents, where pagination is now up to ~2x faster on long documents.
 
 #### Language server: smoother completions
 
@@ -121,6 +131,12 @@ The language server's completion engine now provides more accurate and context-a
 #### Slimmer math font
 
 Math formulas now use a slimmer font weight that mirrors LaTeX's rendering.
+
+#### Improved text wrapping and hyphenation
+
+Documents now have more natural line breaking and justification across headings, captions, paragraphs, lists, footnotes, and inline code.
+
+<img width="600" alt="Before and after text wrapping and hyphenation" src="https://github.com/user-attachments/assets/a803a1f3-bfe1-4505-934f-22e5ebfec644" />
 
 #### [`.keybinding`](https://quarkdown.com/wiki/keybindings)
 

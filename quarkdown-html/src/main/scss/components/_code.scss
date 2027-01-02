@@ -5,6 +5,7 @@
   code {
     @include font.global-font-family("code", monospace);
     text-align: start;
+    hyphens: none;
 
     &:not(pre code) {
       font-size: var(--qd-code-span-font-size);
@@ -108,7 +109,7 @@
     }
   }
 
-  :is(pre, figure):has(code[data-callouts]) {
+  :is(pre, figure).has-code-callouts {
     margin-bottom: 0;
   }
 
